@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Social Media Directory</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; text-align: center; background-color: #f0f2f5; }
+        .search-box { margin-bottom: 30px; }
+        input { padding: 12px; width: 300px; border: 2px solid #ddd; border-radius: 8px; outline: none; }
+        button { padding: 12px 25px; cursor: pointer; background-color: #333; color: white; border: none; border-radius: 8px; font-weight: bold; }
+        button:hover { background-color: #555; }
+        
+        #result { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        
+        /* Platform Brand Colors */
+        .link-btn { padding: 12px 20px; width: 250px; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; transition: opacity 0.3s; }
+        .link-btn:hover { opacity: 0.8; }
+        
+        .instagram { background-color: #E1306C; }
+        .facebook { background-color: #1877F2; }
+        .linkedin { background-color: #0A66C2; }
+        .twitter { background-color: #000000; }
+        .youtube { background-color: #FF0000; }
+    </style>
+</head>
+<body>
+
+    <h2>Social Media Portal</h2>
+    <div class="search-box">
+        <input type="text" id="nameInput" placeholder="Enter name (e.g., Lokesh Pokala)">
+        <button onclick="searchProfile()">Find Links</button>
+    </div>
+    
+    <div id="result"></div>
+
+    <script>
+        const loginUrls = {
+            "instagram": "https://www.instagram.com/accounts/login/",
+            "facebook": "https://www.facebook.com/login/",
+            "linkedin": "https://www.linkedin.com/login",
+            "twitter": "https://x.com/i/flow/login",
+            "youtube": "https://accounts.google.com/ServiceLogin?service=youtube"
+        };
+
+        const database = {
+            "lokesh pokala": ["Instagram", "LinkedIn", "Twitter"],
+            "balaji": ["Instagram", "Facebook", "LinkedIn"],
+            "tarun sai": ["Instagram", "YouTube", "Twitter"]
+        };
+
+        function searchProfile() {
+            const input = document.getElementById("nameInput").value.toLowerCase().trim();
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "";
+
+            if (database[input]) {
+                resultDiv.innerHTML = `<h3>Links for ${input.toUpperCase()}</h3>`;
+                database[input].forEach(platform => {
+                    const url = loginUrls[platform.toLowerCase()];
+                    const className = platform.toLowerCase();
+                    resultDiv.innerHTML += `
+                        <a href="${url}" target="_blank" class="link-btn ${className}">
+                            Login to ${platform}
+                        </a>`;
+                });
+            } else if (input !== "") {
+                resultDiv.innerHTML = "<p style='color:red;'>Profile not found.</p>";
+            }
+        }
+    </script>
+</body>
+</html>
